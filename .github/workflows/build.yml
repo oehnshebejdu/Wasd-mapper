@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q floating-wasd-mapper.zip
+      - run: ls -la && unzip -q "$(ls *.zip | head -1)"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
@@ -13,7 +13,7 @@ jobs:
       - run: |
           W=floating-wasd-mapper/android-native/app/src/main/assets/www
           mkdir -p $W
-          cp index.html floating-wasd-mapper/style.css floating-wasd-mapper/script.js $W/
+          cp floating-wasd-mapper/index.html floating-wasd-mapper/style.css floating-wasd-mapper/script.js $W/
           cp -r floating-wasd-mapper/assets $W/
       - run: gradle assembleDebug
         working-directory: floating-wasd-mapper/android-native
